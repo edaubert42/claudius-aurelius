@@ -4,5 +4,6 @@
   "description": "Stoic discipline for Claude Code: say less, prove more, stay humble, own your mistakes.",
   "author": { "name": "edaubert42" },
   "repository": "https://github.com/edaubert42/claudius-aurelius",
+  "license": "MIT",
   "keywords": ["skills", "stoic", "code-review", "tests", "learning"]
 }
