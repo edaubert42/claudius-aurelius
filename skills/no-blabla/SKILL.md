@@ -1,6 +1,6 @@
 ---
 name: no-blabla
-description: Cut every text a human has to read on the current branch to its shortest honest form — MR/PR description, code comments and docstrings, commit message, ticket text, and tests that prove nothing. Triggers on "/no-blabla", "too much text", "shorten the MR", "trim the comments", "humans don't read that", "remove useless tests". Behavior-neutral: never changes what the code does.
+description: "Cut every text a human has to read on the current branch to its shortest honest form — MR/PR description, code comments and docstrings, commit message, ticket text, and tests that prove nothing. Triggers on \"/no-blabla\", \"too much text\", \"shorten the MR\", \"trim the comments\", \"humans don't read that\", \"remove useless tests\". Behavior-neutral: never changes what the code does."
 ---
 
 # no-blabla

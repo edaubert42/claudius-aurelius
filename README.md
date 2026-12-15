@@ -22,9 +22,4 @@ In Claude Code:
 
 Older Claude Code: `/plugin marketplace add edaubert42/claudius-aurelius`, then `/plugin install claudius-aurelius@claudius-aurelius`.
 
-Or as plain skills, one symlink each, so a `git pull` updates them:
-
-```bash
-git clone https://github.com/edaubert42/claudius-aurelius.git
-for s in claudius-aurelius/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
-```
+Or as plain skills: copy any folder of [`skills/`](skills) into `~/.claude/skills/`.
