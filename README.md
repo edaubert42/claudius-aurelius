@@ -12,6 +12,6 @@ Stoic discipline for [Claude Code](https://claude.com/claude-code): say less, pr
 | Stay humble | [`/newbie`](skills/newbie/SKILL.md) | Explains a concept from zero, in your language, with ASCII drawings |
 | Correct yourself | [`/errare-humanum-est`](skills/errare-humanum-est/SKILL.md) | Fixes every mistake of the session at its source, so it cannot happen again |
 
-## Install
+## Get it
 
 Find **Claudius Aurelius** in the Claude plugin directory, or add this repository as a plugin marketplace in Claude Code. Each skill is also a plain folder under [`skills/`](skills) that you can copy into your own skills.
