@@ -1,0 +1,18 @@
+# claude-skills
+
+My [Claude Code](https://claude.com/claude-code) skills.
+
+```
+skills/
+├── errare-humanum-est/   fix every session mistake at its source, log it in a ledger
+└── newbie/               explain a concept from zero, in French, with ASCII drawings
+```
+
+## Install
+
+```bash
+git clone https://github.com/edaubert42/claude-skills.git
+ln -s "$PWD/claude-skills/skills/newbie" ~/.claude/skills/newbie
+```
+
+One symlink per skill, so a `git pull` updates them.
