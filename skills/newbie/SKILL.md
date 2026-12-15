@@ -5,7 +5,7 @@ description: >
   it, in the user's language, straight in the chat with ASCII drawings, never an artifact or a
   file. Two depths on one dial: "like I'm five" / "ELI5" / "comme à un enfant" / "/eli5" gives
   picture-first and very few words; "/newbie", "I'm new to this", "explain simply", "what is X
-  actually", "c'est quoi X en fait" gives a short jargon-free walkthrough with the stakes. Not
+  actually", "je débute", "explique-moi simplement", "c'est quoi X en fait" gives a short jargon-free walkthrough with the stakes. Not
   this skill: explaining a piece of the current repo, a merge request file by file, or a
   shareable explanation page.
 ---
@@ -20,7 +20,7 @@ file, whatever the length.
 in that language actually say in English stay in English (merge request, build, cache, string,
 token, commit…): never invent a local term nobody uses.
 
-Topic: $ARGUMENTS. If empty, whatever the conversation was just about.
+Topic: what the user asked about. If they named nothing, whatever the conversation was just about.
 
 ## Pick the depth
 

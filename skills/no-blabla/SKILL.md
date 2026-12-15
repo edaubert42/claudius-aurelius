@@ -1,6 +1,6 @@
 ---
 name: no-blabla
-description: "Cut every text a human has to read on the current branch to its shortest honest form — PR/MR description, code comments and docstrings, commit message, ticket text, and tests that prove nothing. Triggers on \"/no-blabla\", \"too much text\", \"shorten the PR\", \"trim the comments\", \"humans don't read that\", \"remove useless tests\". Behavior-neutral: never changes what the code does."
+description: "Cut every text a human has to read on the current branch to its shortest honest form — PR/MR description, code comments and docstrings, commit message, ticket text, and tests that prove nothing. Triggers on \"/no-blabla\", \"too much text\", \"shorten the PR\", \"trim the comments\", \"humans don't read that\", \"remove useless tests\", \"trop de texte\", \"raccourcis la PR\", \"enlève les commentaires inutiles\". Behavior-neutral: never changes what the code does."
 ---
 
 # no-blabla
@@ -14,9 +14,7 @@ paths, same public API, same passing gates.
 
 ## Scope
 
-Resolve the branch diff with
-`git diff --name-only $(git merge-base HEAD origin/HEAD)...HEAD` (or the branch's base if `origin/HEAD` is not set).
-List comment candidates with `git diff -U0 <base>...HEAD | grep -E '^\+\s*(//|#|/\*|\*|<!--)'`.
+Take the files the branch changed since it left its base branch, and the comment lines it added.
 Four surfaces, in this order:
 
 1. **Code comments and docstrings** in the diff hunks (files the branch created: the

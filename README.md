@@ -14,12 +14,4 @@ Stoic discipline for [Claude Code](https://claude.com/claude-code): say less, pr
 
 ## Install
 
-In Claude Code:
-
-```
-/plugin install claudius-aurelius --marketplace edaubert42/claudius-aurelius
-```
-
-Older Claude Code: `/plugin marketplace add edaubert42/claudius-aurelius`, then `/plugin install claudius-aurelius@claudius-aurelius`.
-
-Or as plain skills: copy any folder of [`skills/`](skills) into `~/.claude/skills/`.
+Find **Claudius Aurelius** in the Claude plugin directory, or add this repository as a plugin marketplace in Claude Code. Each skill is also a plain folder under [`skills/`](skills) that you can copy into your own skills.

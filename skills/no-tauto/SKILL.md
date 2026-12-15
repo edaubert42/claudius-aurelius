@@ -1,6 +1,6 @@
 ---
 name: no-tauto
-description: Use when asked to check, audit, or review tests for tautologies, vacuous assertions, tests that "always pass", tests that test the mock instead of the code, self-fulfilling assertions, assertions that mirror the implementation, or tests that exercise a framework/library/shared helper instead of the project's own code. Triggers on "/no-tauto", "check for tautologies in the tests", "are these tests actually testing anything", "do these tests prove anything", "are we testing things that are not us".
+description: Use when asked to check, audit, or review tests for tautologies, vacuous assertions, tests that "always pass", tests that test the mock instead of the code, self-fulfilling assertions, assertions that mirror the implementation, or tests that exercise a framework/library/shared helper instead of the project's own code. Triggers on "/no-tauto", "check for tautologies in the tests", "are these tests actually testing anything", "do these tests prove anything", "are we testing things that are not us", "est-ce que ces tests prouvent quelque chose", "tests tautologiques".
 ---
 
 # no-tauto
@@ -15,7 +15,7 @@ A **tautological test** passes no matter what the production code does — it pr
 
 ## Scope (what to scan)
 
-- **Default:** only the test files changed on the current branch vs. its base. Run `git diff --name-only $(git merge-base HEAD origin/HEAD)...HEAD` (or the branch's base if `origin/HEAD` is not set), filtered to test paths; fall back to `git diff --name-only` (unstaged) if that's empty.
+- **Default:** only the test files changed on the current branch vs. its base. Take the test files the branch changed since it left its base branch; if there are none, the uncommitted ones.
 - **If the user passes a path/dir as an argument:** scan exactly that, no default sweep.
 - **If the user says "whole suite" / "everything":** scan all test files, and warn it'll be noisier.
 
