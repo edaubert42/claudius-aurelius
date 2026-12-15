@@ -1,0 +1,14 @@
+{
+  "name": "claudius-aurelius",
+  "description": "Stoic discipline for Claude Code: say less, prove more, stay humble, own your mistakes.",
+  "owner": {
+    "name": "edaubert42"
+  },
+  "plugins": [
+    {
+      "name": "claudius-aurelius",
+      "source": "./",
+      "description": "Stoic discipline for Claude Code: say less, prove more, stay humble, own your mistakes."
+    }
+  ]
+}

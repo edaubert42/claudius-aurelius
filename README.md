@@ -14,9 +14,17 @@ Stoic discipline for [Claude Code](https://claude.com/claude-code): say less, pr
 
 ## Install
 
+In Claude Code:
+
+```
+/plugin install claudius-aurelius --marketplace edaubert42/claudius-aurelius
+```
+
+Older Claude Code: `/plugin marketplace add edaubert42/claudius-aurelius`, then `/plugin install claudius-aurelius@claudius-aurelius`.
+
+Or as plain skills, one symlink each, so a `git pull` updates them:
+
 ```bash
 git clone https://github.com/edaubert42/claudius-aurelius.git
 for s in claudius-aurelius/skills/*/; do ln -s "$PWD/$s" ~/.claude/skills/; done
 ```
-
-Symlinks, so a `git pull` updates every skill.
