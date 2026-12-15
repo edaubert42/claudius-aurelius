@@ -5,7 +5,7 @@ My [Claude Code](https://claude.com/claude-code) skills.
 ```
 skills/
 ├── errare-humanum-est/   fix every session mistake at its source, log it in a ledger
-├── newbie/               explain a concept from zero, in French, with ASCII drawings
+├── newbie/               explain a concept from zero, in your language, with ASCII drawings
 ├── no-blabla/            cut every text on a branch to its shortest honest form
 └── no-tauto/             find tests that pass whatever the code does
 ```
