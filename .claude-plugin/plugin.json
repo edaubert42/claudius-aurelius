@@ -2,9 +2,21 @@
   "name": "claudius-aurelius",
   "version": "1.0.0",
   "description": "Stoic discipline for Claude Code: say less, prove more, stay humble, own your mistakes.",
-  "author": { "name": "edaubert42" },
+  "author": {
+    "name": "edaubert42"
+  },
   "repository": "https://github.com/edaubert42/claudius-aurelius",
+  "homepage": "https://github.com/edaubert42/claudius-aurelius",
+  "documentationUrl": "https://github.com/edaubert42/claudius-aurelius#readme",
+  "supportUrl": "https://github.com/edaubert42/claudius-aurelius/issues",
+  "privacyPolicyUrl": "https://github.com/edaubert42/claudius-aurelius/blob/main/PRIVACY.md",
   "license": "MIT",
   "icon": ".claude-plugin/icon.png",
-  "keywords": ["skills", "stoic", "code-review", "tests", "learning"]
+  "keywords": [
+    "skills",
+    "stoic",
+    "code-review",
+    "tests",
+    "learning"
+  ]
 }
