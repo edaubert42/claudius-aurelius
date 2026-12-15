@@ -1,6 +1,6 @@
 ---
 name: no-blabla
-description: "Cut every text a human has to read on the current branch to its shortest honest form — MR/PR description, code comments and docstrings, commit message, ticket text, and tests that prove nothing. Triggers on \"/no-blabla\", \"too much text\", \"shorten the MR\", \"trim the comments\", \"humans don't read that\", \"remove useless tests\". Behavior-neutral: never changes what the code does."
+description: "Cut every text a human has to read on the current branch to its shortest honest form — PR/MR description, code comments and docstrings, commit message, ticket text, and tests that prove nothing. Triggers on \"/no-blabla\", \"too much text\", \"shorten the PR\", \"trim the comments\", \"humans don't read that\", \"remove useless tests\". Behavior-neutral: never changes what the code does."
 ---
 
 # no-blabla
@@ -10,7 +10,7 @@ branch and deletes tests that prove nothing. It never changes behavior: same cod
 paths, same public API, same passing gates.
 
 **Invocation**: `/no-blabla` (whole branch vs. its base), `/no-blabla <file>`, or
-`/no-blabla mr` (MR description only).
+`/no-blabla pr` (PR/MR description only).
 
 ## Scope
 
@@ -23,7 +23,7 @@ Four surfaces, in this order:
    whole file; files it touched: only the touched hunks).
 2. **Tests** the branch added or modified.
 3. **Commit message(s)** of the branch, only if the user asked for a rewrite or a squash.
-4. **MR description**, then the linked ticket's own text if the branch names one.
+4. **PR/MR description**, then the linked ticket's own text if the branch names one.
 
 ## Rules per surface
 
@@ -60,32 +60,31 @@ Four surfaces, in this order:
 - Squash multi-line fixture noise into literals, but keep fixture values pairwise distinct.
 
 **Commit message**
-- Conventional Commits subject under 72 chars, body ≤ 8 lines of *why*, `Refs:` footer.
+- Follow the repo's commit convention. Subject under 72 chars, body ≤ 8 lines of *why*.
   The body is where the deleted comments' reasoning goes, so it may grow while the
   code shrinks.
 
-**MR description**
-- Fits on one screen: Context 1–2 sentences, Content ≤ 5 bullets, Validation ≤ 3
-  numbered manual steps. No commit list, no diff paraphrase, no test commands.
+**PR/MR description**
+- Use the repo's template if it has one. Either way it fits on one screen: what and why
+  in 1–2 sentences, ≤ 5 bullets, ≤ 3 steps to verify. No commit list, no diff paraphrase.
 - Any UI change carries a screenshot inline, uploaded through the forge's CLI or API.
 - Manual post-merge steps (DB applies, secrets) stay: one bullet each, bold.
 
 **Ticket text**
-- Description ≤ 15 lines plus a Definition of Done checklist. Move narration into a
-  comment or delete it. Never claim "done" in a comment; status does that.
+- Fits on one screen, with what "done" means. Move narration into a comment or delete it. Never claim "done" in a comment; status does that.
 
 ## Process
 
 1. Lock the baseline: run the project's tests and lint once; record counts. Red
-   baseline → stop and report. Pass file lists as separate quoted arguments — zsh does
-   not word-split an unquoted variable, and eslint/prettier/vitest then see one bogus path.
-2. Apply the four surfaces in order (code, tests, commit, MR/ticket).
+   baseline → stop and report. Pass file lists as separate quoted arguments, never as
+   one unquoted variable (some shells do not split it).
+2. Apply the four surfaces in order (code, tests, commit, PR/ticket).
 3. Re-run the full gate set. Existing non-deleted tests must pass unmodified.
 4. Report.
 
 ## Report format
 
-- Per surface: lines before → after (comments counted as lines removed, MR as lines).
+- Per surface: lines before → after (comments counted as lines removed, PR as lines).
 - Tests: deleted (name + taxonomy code), fixed (name + one line), kept count.
 - **Kept-list**: text the rules would cut but you kept, one line of reason each.
 - **Flagged**: anything that looked like a behavior change and was left alone.

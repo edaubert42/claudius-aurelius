@@ -11,7 +11,7 @@ A **tautological test** passes no matter what the production code does — it pr
 
 **Core principle: a test earns its place only if a plausible bug in the code under test would make it fail.** If you can't name a code change that would turn the test red, it's a tautology.
 
-**Second principle: the code under test is *ours*.** A test that only goes red when Vue, Vuetify, Zod, Intl, an ORM, or a shared helper from another package misbehaves is testing someone else's code. Those projects have their own suites; ours should stop at the line we own — the prop we pass, the option we set, the value we map — not what the dependency does with it.
+**Second principle: the code under test is *ours*.** A test that only goes red when a UI framework, a validation library, Intl, an ORM, or a shared helper from another package misbehaves is testing someone else's code. Those projects have their own suites; ours should stop at the line we own — the prop we pass, the option we set, the value we map — not what the dependency does with it.
 
 ## Scope (what to scan)
 
@@ -35,14 +35,14 @@ Evaluate every assertion against these. Most real tautologies are T1–T4.
 | **T6** | **No behavioral assertion** | calls the function, only asserts "no exception" while the docstring claims it checks a *result* | Doesn't verify the thing it claims to. (Fine for a genuine smoke/"doesn't raise" test — judge by intent.) |
 | **T7** | **Identity round-trip** | `assert f(x) == f(x)`; `assert sorted(a) == sorted(a)` | Comparing a value to itself. (A real round-trip `decode(encode(x)) == x` is **not** this — it's valid.) |
 | **T8** | **Assertion-free dead setup** | elaborate fixture/mock that no assertion ever touches | Not a passing tautology, but a tell that the test forgot to assert on what it set up. Flag as a related smell. |
-| **T9** | **Tests the framework, not us** | `expect(wrapper.find('.v-skeleton-loader').exists())` after passing `loading=true`; a Zod schema spec that checks `z.coerce.date()` parses an ISO string; `assert dict(a, **b) == {...}` | The only code that could break it belongs to Vuetify, Zod, the stdlib, or a shared helper another package owns and tests. Our contribution is one prop, one option, one call — assert *that* (the prop value, the call arguments, the mapped field), or drop the test. |
+| **T9** | **Tests the framework, not us** | `expect(wrapper.find('.v-skeleton-loader').exists())` after passing `loading=true`; a Zod schema spec that checks `z.coerce.date()` parses an ISO string; `assert dict(a, **b) == {...}` | The only code that could break it belongs to the UI framework, the validation library, the stdlib, or a shared helper another package owns and tests. Our contribution is one prop, one option, one call — assert *that* (the prop value, the call arguments, the mapped field), or drop the test. |
 
 ## Process
 
 1. Resolve scope (above). List the test files you'll examine; if none changed, say so and stop.
 2. For each test function, identify: what's mocked/stubbed, what's set up, and every assertion.
 3. For each assertion, ask **"name a realistic bug in the code under test that flips this to red."** If you can't → tautology; classify it (T1–T8).
-   Then ask **"and is that bug in *our* code?"** If the only thing that could flip it is a dependency (framework rendering, library parsing, a shared helper from another package, the runtime's locale data) → T9. Trace each asserted value back to its source: a fixture literal we mapped is ours; a class Vuetify adds, a Date Zod coerces, a string Intl formats is theirs.
+   Then ask **"and is that bug in *our* code?"** If the only thing that could flip it is a dependency (framework rendering, library parsing, a shared helper from another package, the runtime's locale data) → T9. Trace each asserted value back to its source: a fixture literal we mapped is ours; a class the UI framework adds, a date the validation library coerces, a string Intl formats is theirs.
 4. Watch for the cross-line traps: an expected value computed from the input the same way the code computes it (T2), and an assertion whose value traces back to a `return_value`/`setattr` rather than to real code (T1/T3).
 5. Produce the report. Then offer fixes and apply the approved ones.
 
@@ -68,7 +68,7 @@ After the report, propose the minimal edit per finding and apply the ones the us
 - T2 → replace the recomputed expected with a hand-computed literal.
 - T5 → assert the literal, not the imported constant.
 - T4/T6 → assert the actual post-condition the test name promises.
-- T9 → assert at the boundary we own: the prop passed to the child (`findComponent(Child).props('loading')`), the arguments of the call, the field mapping — or delete the test when the boundary is a one-liner not worth a test. Never re-test a dependency's documented behaviour.
+- T9 → assert at the boundary we own: the prop passed to the child (in Vue Test Utils, `findComponent(Child).props('loading')`), the arguments of the call, the field mapping — or delete the test when the boundary is a one-liner not worth a test. Never re-test a dependency's documented behaviour.
 
 ## Common mistakes (don't over-flag)
 
@@ -76,4 +76,4 @@ After the report, propose the minimal edit per finding and apply the ones the us
 - **Valid round-trips** (`decode(encode(x)) == x`) and **valid "doesn't raise" smoke tests** are legitimate — judge by whether a bug could break them.
 - **Mock-based tests aren't automatically T1** — they're only tautological when the assertion is the stubbed value passing straight through untouched.
 - **Don't rewrite passing, meaningful tests** for style. `no-tauto` targets vacuity, not taste.
-- **Rendering through a framework isn't automatically T9** — a component test that mounts with Vuetify and reads our `data-test` cells is testing our template wiring; it only becomes T9 when the asserted value itself is produced by the dependency (its CSS class, its coerced type, its formatted string) and we merely forwarded an input.
+- **Rendering through a framework isn't automatically T9** — a component test that mounts with the UI framework and reads our `data-test` cells is testing our template wiring; it only becomes T9 when the asserted value itself is produced by the dependency (its CSS class, its coerced type, its formatted string) and we merely forwarded an input.
